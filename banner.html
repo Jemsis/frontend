@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AMAUTA MED - Banner</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: rgba(81, 174, 245, 0.716);
+      backdrop-filter: blur(10px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Contenedor principal */
+    .banner-container {
+      background: linear-gradient(145deg, #EAF7FB 0%, #BFEAF2 100%);
+      border-radius: 48px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 0.4s ease-out;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Contenido interno */
+    .banner-content {
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    /* Botón cerrar */
+    .banner-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(99, 201, 214, 0.2);
+      border: none;
+      color: #2c7a7b;
+      font-size: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .banner-close:hover {
+      background: rgba(99, 201, 214, 0.4);
+      transform: scale(1.05);
+    }
+
+    /* Logo */
+    .banner-logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px -5px rgba(99, 201, 214, 0.3);
+      border: 3px solid #63C9D6;
+    }
+
+    .banner-logo img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+    }
+
+    /* Título */
+    .banner-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #1a4a4f;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .banner-title span {
+      color: #63C9D6;
+      background: linear-gradient(135deg, #63C9D6, #3a9eab);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .banner-subtitle {
+      color: #5a8a8f;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* Mensaje "Estamos trabajando" */
+    .banner-message {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 28px 20px;
+      margin: 20px 0 24px;
+      border: 1px solid rgba(99, 201, 214, 0.3);
+    }
+
+    .banner-icon {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .banner-working-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a4a4f;
+      margin-bottom: 8px;
+    }
+
+    .banner-subtext {
+      color: #5a8a8f;
+      font-size: 14px;
+    }
+
+    /* Botón principal */
+    .banner-btn {
+      background: linear-gradient(135deg, #63C9D6, #3a9eab);
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(99, 201, 214, 0.3);
+    }
+
+    .banner-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 201, 214, 0.4);
+    }
+
+    .banner-btn:active {
+      transform: translateY(0);
+    }
+
+    .banner-btn span {
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .banner-btn:hover span {
+      transform: translateX(4px);
+    }
+
+    /* Texto adicional */
+    .banner-footer {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .banner-footer p {
+      font-size: 11px;
+      color: #7a9ea3;
+    }
+
+    /* Responsive para móviles */
+    @media (max-width: 480px) {
+      .banner-content {
+        padding: 36px 24px;
+      }
+
+      .banner-logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      .banner-logo img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .banner-title {
+        font-size: 28px;
+      }
+
+      .banner-working-text {
+        font-size: 18px;
+      }
+
+      .banner-btn {
+        padding: 14px 24px;
+        font-size: 16px;
+      }
+    }
+
+    /* Para pantallas muy pequeñas (menos de 360px) */
+    @media (max-width: 360px) {
+      .banner-content {
+        padding: 28px 20px;
+      }
+
+      .banner-logo {
+        width: 70px;
+        height: 70px;
+      }
+
+      .banner-logo img {
+        width: 45px;
+        height: 45px;
+      }
+
+      .banner-title {
+        font-size: 24px;
+      }
+
+      .banner-message {
+        padding: 20px 16px;
+      }
+
+      .banner-icon {
+        font-size: 44px;
+      }
+
+      .banner-working-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-container">
+    <div class="banner-content">
+      <!-- Botón cerrar -->
+      <button class="banner-close" id="closeBannerBtn">✕</button>
+      
+      <!-- Logo -->
+      <div class="banner-logo">
+        <img src="assets/amauta-logo.png" alt="AMAUTA MED">
+      </div>
+      
+      <!-- Título -->
+      <h1 class="banner-title">AMAUTA <span>MED</span></h1>
+      <p class="banner-subtitle">Sabiduría y Excelencia Médica</p>
+      
+      <!-- Mensaje -->
+      <div class="banner-message">
+        <div class="banner-icon">⚙️</div>
+        <div class="banner-working-text">Estamos trabajando</div>
+        <div class="banner-subtext">Pronto más novedades para ti</div>
+      </div>
+      
+      <!-- Botón que redirige al formulario -->
+      <button class="banner-btn" id="goToFormBtn">
+        Regístrate
+        <span>→</span>
+      </button>
+
+      <!-- Footer -->
+      <div class="banner-footer">
+        <p>✨ Transformando la medicina en Perú ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cerrar banner (enviar mensaje al padre o simplemente cerrar)
+    document.getElementById('closeBannerBtn').addEventListener('click', () => {
+      // Si está dentro de un iframe
+      if (window.parent !== window) {
+        window.parent.postMessage('closeBanner', '*');
+      } else {
+        // Si es ventana independiente
+        window.close();
+      }
+    });
+
+    // Redirigir al formulario (registro.html)
+    document.getElementById('goToFormBtn').addEventListener('click', () => {
+      window.location.href = 'registro.html';
+    });
+  </script>
+
+</body>
+</html>

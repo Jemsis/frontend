@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="AMAUTA MED - Chatbot Clínico de Inteligencia Artificial para la medicina peruana.">
+  <title>AMAUTA MED — Chatbot Clínico</title>
+  
+  <!-- Estilos del Chatbot -->
+  <link rel="stylesheet" href="chatbot.css">
+  
+  <!-- Iconos de Google Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+
+  <!-- Overlay para cerrar menú (solo visible en móvil) -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Botón de menú móvil (se muestra solo en mobile) -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
+
+  <!-- Barra Lateral (Sidebar) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/amauta-logo.png" alt="AMAUTA MED Logo">
+      <div class="sidebar-brand">
+        <h2>AMAUTA <span>MED</span></h2>
+        <span>Sabiduría Médica</span>
+      </div>
+    </div>
+    
+    <div class="sidebar-action">
+      <button class="btn-new-analysis" onclick="location.reload();">
+        <span class="material-symbols-outlined">add</span>
+        Nueva Consulta
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-section">
+        <h3>Servicios</h3>
+        <ul>
+          <li class="active">
+            <a href="#">
+              <span class="material-symbols-outlined">chat</span>
+              Chatbot Clínico
+            </a>
+          </li>
+          <li>
+            <a href="index.html">
+              <span class="material-symbols-outlined">home</span>
+              Página de Inicio
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="nav-section">
+        <h3>Historial Reciente</h3>
+        <ul>
+          <li>
+            <a href="#" onclick="alert('Funcionalidad de historial en desarrollo. Las consultas se guardan localmente en tu sesión.');">
+              <span class="material-symbols-outlined">history</span>
+              Paciente con HTA
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="alert('Funcionalidad de historial en desarrollo. Las consultas se guardan localmente en tu sesión.');">
+              <span class="material-symbols-outlined">history</span>
+              Caso Clínico ENAM #4
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <span class="name">Dr. Sergio</span>
+          <span class="role">Médico General</span>
+        </div>
+        <a href="index.html" class="icon-btn" title="Cerrar Sesión">
+          <span class="material-symbols-outlined">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Área Principal del Chat (Chat Main) -->
+  <main class="chat-main">
+    <header class="top-header">
+      <div class="header-tabs">
+        <button class="tab active">Consulta Clínica</button>
+        <button class="tab" onclick="alert('Sección de Guías MINSA en desarrollo. Pronto integrada directamente.');">Guías MINSA</button>
+        <button class="tab" onclick="alert('Simulador ENAM en desarrollo.');">Simulador ENAM</button>
+      </div>
+      <div class="header-actions">
+        <div class="status-indicator">
+          <span class="dot"></span>
+          En línea
+        </div>
+        <button class="icon-btn" title="Configuración" onclick="alert('Configuración en desarrollo.');">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Contenedor del Chat -->
+    <div class="chat-container" id="chatContainer">
+      <!-- Mensaje Inicial de Bienvenida -->
+      <div class="message ai-message">
+        <div class="ai-avatar">
+          <img src="assets/amauta-logo.png" alt="AI">
+        </div>
+        <div class="message-content ai-content">
+          <div class="ai-header-title">AMAUTA MED</div>
+          <p>Hola, soy <strong>AMAUTA MED</strong>, tu asistente de Inteligencia Artificial diseñado específicamente para la praxis y el aprendizaje de la medicina en el Perú.</p>
+          <p>¿En qué te puedo ayudar hoy? Puedes consultarme sobre:</p>
+          <ul class="clinical-list">
+            <li>Análisis de casos clínicos y diagnósticos diferenciales.</li>
+            <li>Elaboración de reportes de evolución con formato SOAP.</li>
+            <li>Dosificación farmacológica y guías técnicas de salud (MINSA).</li>
+            <li>Preparación y simulación de preguntas tipo examen ENAM.</li>
+          </ul>
+          <p><em>Escribe tu pregunta en el cuadro de texto inferior para comenzar.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área de Entrada de Texto -->
+    <div class="input-container">
+      <div class="input-box">
+        <textarea id="userInput" placeholder="Pregunta a AMAUTA MED sobre algún caso clínico, dosificación o guías MINSA..." rows="1"></textarea>
+        <div class="input-actions">
+          <button class="btn-send" id="sendBtn" title="Enviar mensaje">
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </div>
+      </div>
+      <div class="disclaimer">
+        AMAUTA MED es una herramienta de asistencia con inteligencia artificial. Siempre debe contrastarse con la opinión de un profesional médico colegiado.
+      </div>
+    </div>
+  </main>
+
+  <!-- Lógica Interactiva del Chatbot -->
+  <script>
+    // Elementos del menú móvil
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const menuOverlay = document.getElementById('menuOverlay');
+    let menuOpen = false;
+
+    // Función para abrir el menú
+    function openMenu() {
+      menuOpen = true;
+      sidebar.classList.add('mobile-open');
+      if (menuOverlay) menuOverlay.classList.add('active');
+      if (mobileMenuBtn) mobileMenuBtn.innerHTML = '<span class="material-symbols-outlined">close</span>';
+    }
+
+    // Función para cerrar el menú
+    function closeMenu() {
+      menuOpen = false;
+      sidebar.classList.remove('mobile-open');
+      if (menuOverlay) menuOverlay.classList.remove('active');
+      if (mobileMenuBtn) mobileMenuBtn.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+    }
+
+    // Función para toggle del menú
+    function toggleMenu() {
+      if (menuOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }
+
+    // Event listener del botón de menú
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMenu);
+    }
+
+    // Event listener del overlay (cerrar al hacer clic fuera)
+    if (menuOverlay) {
+      menuOverlay.addEventListener('click', closeMenu);
+    }
+
+    // Cerrar menú al redimensionar a desktop
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768 && menuOpen) {
+        closeMenu();
+      }
+    });
+
+    // Auto-resize textarea
+    const textarea = document.getElementById('userInput');
+    if (textarea) {
+      textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+      });
+    }
+    
+    // Función para agregar mensaje del usuario
+    function addUserMessage(message) {
+      const chatContainer = document.getElementById('chatContainer');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message user-message';
+      messageDiv.innerHTML = `
+        <div class="user-content">
+          ${escapeHtml(message)}
+        </div>
+      `;
+      chatContainer.appendChild(messageDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    
+    // Función para agregar respuesta del AI (simulada)
+    function addAIResponse(userMessage) {
+      const chatContainer = document.getElementById('chatContainer');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message ai-message';
+      messageDiv.innerHTML = `
+        <div class="ai-avatar">
+          <img src="assets/amauta-logo.png" alt="AI">
+        </div>
+        <div class="message-content ai-content">
+          <div class="ai-header-title">AMAUTA MED</div>
+          <p>Gracias por tu consulta: <strong>"${escapeHtml(userMessage)}"</strong></p>
+          <p>Esta es una respuesta simulada. La funcionalidad completa del chatbot estará disponible próximamente con integración de IA avanzada.</p>
+          <p>📌 <strong>Recomendación clínica:</strong> Siempre verifica la información con fuentes oficiales del MINSA y contrasta con tu criterio médico.</p>
+          <div class="ai-footer-tags">
+            <span class="tag"><span class="material-symbols-outlined">local_hospital</span> Guía MINSA</span>
+            <span class="tag"><span class="material-symbols-outlined">psychology</span> Evidencia científica</span>
+          </div>
+        </div>
+      `;
+      chatContainer.appendChild(messageDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    
+    // Función auxiliar para escapar HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // Enviar mensaje
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      
+      if (message === '') return;
+      
+      addUserMessage(message);
+      input.value = '';
+      input.style.height = 'auto';
+      
+      // Simular respuesta del AI
+      setTimeout(() => {
+        addAIResponse(message);
+      }, 500);
+    }
+    
+    // Event listeners
+    const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn) {
+      sendBtn.addEventListener('click', sendMessage);
+    }
+    
+    if (textarea) {
+      textarea.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
